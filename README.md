@@ -1,5 +1,5 @@
 # NAME: PANTRY RESCUE
-#### Video Demo:  <URL HERE>
+#### Video Demo:  <URL HERE> https://youtu.be/kR0j1c_95qo
 #### Description:
 Pantry rescue is web based app which helps to generate recipe based on food that has user in his fridge using AI API. The so called optimization is that it must ustilize the food that is going to expired in 3 days. It does not take into the account expired food and for context and qualitz of the redipe it uses all ( and fresh) items in the fridge. Also the prompt  expects that zou have basic ingredients like salt, peper, water and spices at your disposal. Meaning there is "standardized" list of items that can be added to the usres fridge. It can be used by almost anyone to keep track what food they have and their expiration date with the opertunity to use for quick recipes utilizing exactly the food they have.
 
