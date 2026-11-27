@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Generated recipe
+{% endblock %}
+
+{% block main %}
+    
+    {% if recipe %}
+    <h1 class="p-3 mb-2 bg-light text-start">Recipe:</h1>
+    <h2>{{ recipe.title }}</h2>
+    <p><strong>Prep Time:</strong> {{ recipe.prep_time }} mins | <strong>Servings:</strong> {{ recipe.servings }}</p>
+
+    <h4>Ingredients</h4>
+    <ul>
+        {% for item in recipe.ingredients %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+
+    <h4>Instructions</h4>
+    <ol>
+        {% for step in recipe.instructions %}
+            <li>{{ step }}</li>
+        {% endfor %}
+    </ol>
+    {% else %}
+    <h1 class="p-3 mb-2 bg-light">Generate recipe</h1>
+    <form id="my-form" action="/recipie" method="post">
+        <div class="btn-container">
+            <button id="loadButton" class="btn btn-primary" type="submit">Generate
+                <div class="loader" id="loader">
+
+                </div>
+            </button>
+            <p id="loadingMessage" class="text-muted mt-2" hidden>
+            Waiting for Gemini to generate your recipe...
+        </p>
+        </div>
+    </form>
+
+    <script>
+        /* optained from https://www.geeksforgeeks.org/javascript/create-a-button-loading-animation-in-html-css-javascript/
+            and fine tuned by gemini due to animation ending early
+        */
+        const loadButton = document.getElementById('loadButton');
+        const loader = document.getElementById('loader');
+        const demoForm = document.getElementById('my-form');
+        const loadingMessage = document.getElementById('loadingMessage');
+
+        demoForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            // Update button and display loading animation
+            loadButton.firstChild.textContent = 'Generating... ';
+
+            // Disable the button
+            // and prevent further clicks
+            loader.style.display = 'inline-block';
+            loadingMessage.hidden = false;
+
+            loadButton.disabled = true;
+            // Allow browser to render before submitting
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    demoForm.submit();
+                });
+            });
+        });
+    </script>
+    {% endif %}
+
+{% endblock %}

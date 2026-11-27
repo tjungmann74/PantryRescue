@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block title %}Consume{% endblock %}
+
+{% block main %}
+    <h1 class="p-3 mb-2 bg-light">Consume food or throw out expired items</h1>
+    <div class="form-col2">   
+        <form action="/consume" method="post" class="item-form2">
+            <div class="input-block">
+                    <label for="item">Pick item from your fridge</label> 
+                    <select id="food-select" name="item">
+                        <option selected disabled value="">Choose an item</option>
+                        {% for item in fridge_items %}
+                            <option value="{{ item.id }}" data-unit="{{ item.unit }}" data-date="{{ item.expiration_date }}">{{ item.name }}</option>
+                        {% endfor %}
+                    </select>
+            </div>
+            <div class="input-row">
+                <label for="unit">Unit</label>    
+                <select id="unit-select" name="unit">
+                    <option selected disabled value="">Unit</option>
+                    <option value="grams (g)">grams (g)</option>
+                    <option value="kilograms (kg)">kilograms (kg)</option>
+                    <option value="milliliters (ml)">milliliters (ml)</option>
+                    <option value="liters (l)">liters (l)</option>
+                    <option value="pieces (pcs)">pieces (pcs)</option>
+                </select>
+            </div>
+            <div class="input-block">
+                    <label for="expiration_date">Expiration date</label>
+                    <input type="date" name="expiration_date" id="date-input" class="form-control mx-auto w-auto" required>
+            </div>
+
+            <div class="input-block">
+                <label for="numconsumed">Number of consumed units</label>
+                <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="numconsumed" placeholder="Number" min="0" type="number">
+            </div>
+            <button class="btn btn-primary" type="submit">Consume</button>
+        </form>
+    </div> 
+    <script>
+        // After choosing an itemn to consume. This tryes to prevent unneccesary err by preselecting date and unit by the item you are choosing
+        // Fine tuned by AI
+        const foodSelect = document.getElementById("food-select");
+        const unitSelect = document.getElementById("unit-select");
+        const dateInput = document.getElementById("date-input");
+
+        foodSelect.addEventListener("change", function() {
+            const selected = foodSelect.options[foodSelect.selectedIndex];
+
+            // Auto-fill unit
+            if (selected.dataset.unit) {
+                unitSelect.value = selected.dataset.unit;
+            }
+
+            // Auto-fill date (must be in 'YYYY-MM-DD' format)
+            if (selected.dataset.date) {
+                dateInput.value = selected.dataset.date;
+            }
+        });
+    </script>
+{% endblock %}

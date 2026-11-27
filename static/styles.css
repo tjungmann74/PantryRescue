@@ -1,0 +1,123 @@
+/* Size for brand */
+nav .navbar-brand
+{
+    font-size: xx-large;
+}
+
+/* Colors for brand */
+nav .navbar-brand .blue
+{
+    color: #537fbe;
+}
+nav .navbar-brand .red
+{
+    color: #ea433b;
+}
+nav .navbar-brand .yellow
+{
+    color: #f5b82e;
+}
+nav .navbar-brand .green
+{
+    color: #2e944b;
+}
+
+/* Image styling */
+.fridge-img {
+    max-height: 450px;
+    width: auto;
+    cursor: pointer;
+}
+
+/* Side-by-side container when open */
+#fridge-opened {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.fridge-col {
+    text-align: center;
+}
+
+/* Form styling */
+.form-col {
+    width: 360px;
+    text-align: left;
+}
+
+.input-block {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Form styling consumption*/
+.form-col2 {
+    display: flex;
+    justify-content: center;
+    margin: 40px auto;
+}
+
+.item-form2 {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 320px;
+}
+
+/* Legend*/
+.wraper{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.legend{
+    border-spacing: 100px;
+    margin-bottom: 30px;
+    border: 2px solid;
+}
+.legend th, .legend td{
+    padding-right: 15px;
+    padding-left: 15px;
+    text-align: left;
+}
+.table-primary{
+    background-color: #ff8888;
+}
+.table-secondary{
+    background-color: #ffbb88;
+}
+.table-tertiary{
+    background-color: #98e698;
+}
+
+/* Button fridge loading */
+/* optained from https://www.geeksforgeeks.org/javascript/create-a-button-loading-animation-in-html-css-javascript/
+    and fine tuned by gemini due to animation ending early*/
+.loader {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top: 3px solid white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading {
+    background-color: #ccc;
+    pointer-events: none;
+}
